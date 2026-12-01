@@ -10,7 +10,8 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from package_plugin import build, write_store_zip
+from package_chatgpt import package as chatgpt_package
+from package_plugin import build, write_plugin_zip
 
 
 class PluginPackageTests(unittest.TestCase):
@@ -93,8 +94,11 @@ class PluginPackageTests(unittest.TestCase):
         first = self.base / 'first'
         second = self.base / 'second'
         receipt = build(self.repo, 'HEAD', first)
-        archive = write_store_zip(first, receipt)
-        repeated = write_store_zip(second, build(self.repo, 'HEAD', second))
+        archive = write_plugin_zip(first / 'plugins' / receipt['name'], receipt['files'],
+                                   first / 'plugin.zip')
+        repeated_receipt = build(self.repo, 'HEAD', second)
+        repeated = write_plugin_zip(second / 'plugins' / receipt['name'],
+                                    repeated_receipt['files'], second / 'plugin.zip')
         self.assertEqual(archive.read_bytes(), repeated.read_bytes())
         with ZipFile(archive) as stream:
             self.assertEqual(stream.namelist(), sorted(receipt['files']))
@@ -109,7 +113,8 @@ class PluginPackageTests(unittest.TestCase):
         output = self.base / 'package'
         receipt = build(self.repo, 'HEAD', output)
         with self.assertRaisesRegex(ValueError, 'regular files'):
-            write_store_zip(output, receipt)
+            write_plugin_zip(output / 'plugins' / receipt['name'], receipt['files'],
+                             output / 'plugin.zip')
         self.assertFalse((output / 'plugin.zip').exists())
 
     def test_existing_output_and_output_inside_source_are_refused(self):
@@ -136,6 +141,35 @@ class PluginPackageTests(unittest.TestCase):
         self.command('commit', '-qm', 'Unsafe fixture link')
         with self.assertRaisesRegex(ValueError, 'Nonportable symlink'):
             build(self.repo, 'HEAD', self.base / 'escaping')
+
+    def test_hosted_zip_keeps_mcp_and_exact_committed_skills(self):
+        portable = json.loads((self.repo / 'plugin.json').read_text())
+        portable['extensions'] = {'com.openai': {'requires_local_executor': True,
+                                                 'interface': {'displayName': 'Synthetic CSE'}}}
+        self.write('plugin.json', json.dumps(portable))
+        self.command('add', 'plugin.json')
+        self.command('commit', '-qm', 'Synthetic portable presentation metadata')
+        self.write('docs/guide.md', 'Private uncommitted input must stay excluded.')
+        first = chatgpt_package(self.repo, 'HEAD', self.base / 'hosted-one')
+        second = chatgpt_package(self.repo, 'HEAD', self.base / 'hosted-two')
+        self.assertEqual(first['zip_sha256'], second['zip_sha256'])
+        with ZipFile(self.base / 'hosted-one' / first['zip']) as archive:
+            data = json.loads(archive.read('plugin.json'))
+            native = json.loads(archive.read('.codex-plugin/plugin.json'))
+            extension = data['extensions']['com.openai']
+            self.assertFalse(extension['requires_local_executor'])
+            self.assertFalse(native['requires_local_executor'])
+            self.assertEqual(extension['interface'], native['interface'])
+            self.assertEqual(len(extension['review']['test_cases']['positive']), 5)
+            self.assertEqual(len(extension['review']['test_cases']['negative']), 3)
+            self.assertNotIn('demo_recording_url', extension['review'])
+            self.assertNotIn('countries', extension['publication'])
+            self.assertEqual(json.loads(archive.read('mcp.json'))['mcpServers']['cse']['url'],
+                             'https://cse.open-informatics.org/mcp')
+            self.assertEqual(archive.read('docs/guide.md').decode(), 'Committed wording.\n')
+            self.assertEqual(sum(name.endswith('/SKILL.md') for name in archive.namelist()), 11)
+            self.assertEqual(first['files'], {name: sha256(archive.read(name)).hexdigest()
+                                             for name in archive.namelist()})
 
 
 class StoreManifestTests(unittest.TestCase):

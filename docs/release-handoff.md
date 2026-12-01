@@ -55,22 +55,22 @@ new README, descriptions, editable artwork, published model-derived view fixture
 clean-checkout test scratch fix. It uses a new package version so the earlier
 installed alpha.2 remains distinguishable.
 
-## Codex desktop package
+## Hosted ChatGPT package
 
 Version 0.2.0-alpha.10 packages the eleven refreshed skills, context and
-evidence tools, editable views, and engineering component library for Codex
-desktop. It includes the [physical composition development checkpoint](workbench/resume.md)
-for local evaluation. Native SysML uses a Linux executor with Python 3.10+
-and the separately installed Java 21+ pilot runtime.
+evidence tools, editable function views, and engineering component library for
+the hosted edition. It connects to the existing CSE MCP service. The
+[physical composition development checkpoint](workbench/resume.md) remains
+available through the local editor.
 
 From the release checkout, build from the verified merged commit into a new
 directory outside the checkout.
 
 ```bash
-python3 scripts/package_plugin.py --ref "$MERGED_COMMIT" --out "$RELEASE_DIR" --store-zip
+python3 scripts/package_chatgpt.py --ref "$MERGED_COMMIT" --out "$RELEASE_DIR"
 ```
 
-Upload `plugin.zip` to the [Plugins portal](https://platform.openai.com/plugins)
-as the desktop edition. The source receipt, ZIP digest, and local marketplace
-files are retained alongside the upload. The portal runs its own checks before
-review and publication.
+Verify the public endpoint and its review materials against the same release.
+Upload the generated `*-chatgpt.zip` to the existing hosted listing in the
+[Plugins portal](https://platform.openai.com/plugins). The portal runs separate
+review checks. See the [submission handoff](chatgpt-submission.md) for details.

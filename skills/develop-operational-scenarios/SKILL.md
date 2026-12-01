@@ -3,6 +3,8 @@ name: develop-operational-scenarios
 description: Develop or revise a selected operational scenario, including normal operation, exceptions, recovery or lifecycle work. Use for actors, ordered exchanges, conditions and observable outcomes.
 ---
 
+For a hosted ChatGPT session, use the [hosted MCP route](../../docs/hosted-runtime.md) for supported checks and preserve the same model, retained scope and engineering authority. Use the local commands in a local-executor session.
+
 Make the selected scenario legible to someone who needs to walk through the operation. Reuse the existing boundary, actors and IDs. One scenario or one branch can be the whole task.
 
 - Establish the need, setting, trigger and intended observable outcome. Use supplied observations and link their sources. Where intent is unclear, distinguish reported work, the desired change and possible explanations. Keep proposed steps and unknowns visible.

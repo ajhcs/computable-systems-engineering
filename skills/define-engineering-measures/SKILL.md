@@ -3,6 +3,8 @@ name: define-engineering-measures
 description: Define or revise an engineering measure and its collection conditions. Use for measurement dictionaries, changed metric definitions or baseline comparability.
 ---
 
+For a hosted ChatGPT session, use the [hosted MCP route](../../docs/hosted-runtime.md) for supported checks and preserve the same model, retained scope and engineering authority. Use the local commands in a local-executor session.
+
 Define the quantity the engineer needs for the current decision. Reuse existing measure IDs, sources and accepted definitions. Keep unestablished targets or acceptance thresholds open for the engineer.
 
 Use the [record contract](references/record-contract.md) to put the formula, scale type, units, population, boundary, aggregation, exclusions, window, sampling, conditions and uncertainty in a versioned record. Keep a readable definition beside it. Review both against the project's [defined meaning](../../docs/meaning-context.md).

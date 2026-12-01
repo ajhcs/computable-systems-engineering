@@ -3,6 +3,8 @@ name: generate-engineering-diagrams
 description: Create or review a source-linked engineering diagram, or find and export reusable engineering components. Use for editable model views, formal notation, engineering SVGs and document artwork.
 ---
 
+For a hosted ChatGPT session, use the [hosted MCP route](../../docs/hosted-runtime.md) for supported checks and preserve the same model, retained scope and engineering authority. Use the local commands in a local-executor session.
+
 Produce the requested editable view from the supplied model and selected source revision. Identify what the reader needs to see, the model IDs, the intended display or print size and any expected interactions. For changes to system meaning, use [architecture](../develop-system-architecture/SKILL.md) and keep the engineer's decision explicit.
 
 ### Choose the applicable source and method

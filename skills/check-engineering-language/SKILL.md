@@ -3,6 +3,8 @@ name: check-engineering-language
 description: Draft or review engineering English using project terminology and selected controlled-English rules. Use for scoped term bindings, native language checks and meaning-preserving prose repairs.
 ---
 
+For a hosted ChatGPT session, use the [hosted MCP route](../../docs/hosted-runtime.md) for supported checks and preserve the same model, retained scope and engineering authority. Use the local commands in a local-executor session.
+
 Use the project's approved terms and meanings in complete sentences with direct actors. Keep English authoritative. For ambiguous roles, goals, conditions or obligations, use [concept roles and intent](references/concept-roles-and-intent.md) and the existing scoped vocabulary and native bindings. Ask the engineer about consequential ambiguity and preserve unresolved intent.
 
 - For SysML, run `python3 <skill-dir>/scripts/cse.py check MODEL.sysml --profile MODEL.english.json` after edits. Drafting checks also apply a sibling `.english.json` profile when supplied.
