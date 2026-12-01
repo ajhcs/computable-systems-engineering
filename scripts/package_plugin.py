@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Build a local CSE marketplace from one committed Git tree, without dirty files."""
+"""Build a CSE marketplace and optional store ZIP from one committed Git tree."""
 import argparse
 from hashlib import sha256
 import json
 from pathlib import Path, PurePosixPath
 import subprocess
 import tarfile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORIES = frozenset({'.codex-plugin', 'assets', 'docs', 'examples', 'prototypes', 'scripts',
@@ -102,20 +103,47 @@ def build(repo, revision, destination, marketplace_name='cse-local'):
     return receipt
 
 
+def write_store_zip(destination, receipt):
+    """Write the plugin payload at the ZIP root with reproducible file metadata."""
+    files = receipt['files']
+    if any('symlink' in record for record in files.values()):
+        raise ValueError('Store ZIP entries must be regular files')
+
+    package = destination / 'plugins' / receipt['name']
+    archive = destination / 'plugin.zip'
+    with ZipFile(archive, 'x') as stream:
+        for name, record in sorted(files.items()):
+            data = (package / name).read_bytes()
+            if sha256(data).hexdigest() != record['sha256']:
+                raise ValueError('Packaged file changed after export: ' + name)
+            member = ZipInfo(name)
+            member.create_system = 3  # Unix mode bits are retained even on other hosts.
+            member.external_attr = (0o100000 | int(record['mode'], 8)) << 16
+            stream.writestr(member, data, compress_type=ZIP_DEFLATED, compresslevel=9)
+    return archive
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', type=Path, default=ROOT)
     parser.add_argument('--ref', default='HEAD')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--marketplace-name', default='cse-local')
+    parser.add_argument('--store-zip', action='store_true',
+                        help='also write the plugin payload to plugin.zip for the Plugins portal')
     args = parser.parse_args()
+    destination = args.out.resolve()
     try:
-        result = build(args.repo, args.ref, args.out, args.marketplace_name)
+        result = build(args.repo, args.ref, destination, args.marketplace_name)
+        output = {key: result[key] for key in ('status', 'commit', 'tree', 'name', 'version')}
+        output.update(payload_files=len(result['files']), marketplace=str(destination))
+        if args.store_zip:
+            archive = write_store_zip(destination, result)
+            output.update(zip=str(archive), zip_sha256=sha256(archive.read_bytes()).hexdigest())
     except (ValueError, OSError, KeyError, subprocess.SubprocessError) as exc:
         print(json.dumps({'status': 'error', 'message': str(exc)}))
         return 1
-    print(json.dumps({key: result[key] for key in ('status', 'commit', 'tree', 'name', 'version')} |
-                     {'payload_files': len(result['files']), 'marketplace': str(args.out.resolve())}))
+    print(json.dumps(output))
     return 0
 
 

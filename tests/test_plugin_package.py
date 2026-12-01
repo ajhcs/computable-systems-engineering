@@ -1,14 +1,16 @@
 """Committed-source packaging excludes active edits and preserves exact payload bytes."""
+from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from package_plugin import build
+from package_plugin import build, write_store_zip
 
 
 class PluginPackageTests(unittest.TestCase):
@@ -82,6 +84,34 @@ class PluginPackageTests(unittest.TestCase):
                          '<!doctype html><title>Saved native reader</title>\n')
         self.assertEqual((payload/'composition-workbench.js').read_text(),"'use strict';\n")
 
+    def test_store_zip_contains_exact_plugin_payload_and_is_reproducible(self):
+        launcher = "skills/fixture-0/scripts/run.py"
+        self.write(launcher, "#!/usr/bin/env python3\n")
+        self.command('add', launcher)
+        self.command('update-index', '--chmod=+x', launcher)
+        self.command('commit', '-qm', 'Executable fixture launcher')
+        first = self.base / 'first'
+        second = self.base / 'second'
+        receipt = build(self.repo, 'HEAD', first)
+        archive = write_store_zip(first, receipt)
+        repeated = write_store_zip(second, build(self.repo, 'HEAD', second))
+        self.assertEqual(archive.read_bytes(), repeated.read_bytes())
+        with ZipFile(archive) as stream:
+            self.assertEqual(stream.namelist(), sorted(receipt['files']))
+            for name, record in receipt['files'].items():
+                self.assertEqual(sha256(stream.read(name)).hexdigest(), record['sha256'])
+            self.assertEqual((stream.getinfo(launcher).external_attr >> 16) & 0o777, 0o755)
+
+    def test_store_zip_rejects_symlinks_allowed_by_local_export(self):
+        (self.repo / 'assets/alias.svg').symlink_to('master.svg')
+        self.command('add', 'assets/alias.svg')
+        self.command('commit', '-qm', 'Contained fixture link')
+        output = self.base / 'package'
+        receipt = build(self.repo, 'HEAD', output)
+        with self.assertRaisesRegex(ValueError, 'regular files'):
+            write_store_zip(output, receipt)
+        self.assertFalse((output / 'plugin.zip').exists())
+
     def test_existing_output_and_output_inside_source_are_refused(self):
         existing = self.base / 'existing'
         existing.mkdir()
@@ -106,6 +136,29 @@ class PluginPackageTests(unittest.TestCase):
         self.command('commit', '-qm', 'Unsafe fixture link')
         with self.assertRaisesRegex(ValueError, 'Nonportable symlink'):
             build(self.repo, 'HEAD', self.base / 'escaping')
+
+
+class StoreManifestTests(unittest.TestCase):
+    def test_store_metadata_matches_and_fits_listing_limits(self):
+        native = json.loads((ROOT / '.codex-plugin/plugin.json').read_text())
+        portable = json.loads((ROOT / 'plugin.json').read_text())
+        settings = portable['extensions']['com.openai']
+        for key in ('name', 'version', 'description', 'author'):
+            self.assertEqual(native[key], portable[key])
+        self.assertEqual(native['interface'], settings['interface'])
+        self.assertEqual(native['extensions']['com.openai']['publication'], settings['publication'])
+        self.assertIs(native['requires_local_executor'], True)
+        self.assertIs(settings['requires_local_executor'], True)
+        self.assertNotIn('mcpServers', native)
+        interface = settings['interface']
+        self.assertLessEqual(len(interface['displayName']), 30)
+        self.assertLessEqual(len(interface['shortDescription']), 30)
+        prompts = interface['defaultPrompt']
+        self.assertLessEqual(len(prompts), 3)
+        self.assertEqual(len(prompts), len(set(prompts)))
+        self.assertTrue(all(0 < len(prompt) <= 128 for prompt in prompts))
+        for key in ('logo', 'composerIcon'):
+            self.assertTrue((ROOT / interface[key]).is_file())
 
 
 if __name__ == '__main__':

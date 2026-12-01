@@ -1,6 +1,6 @@
 {
   "name": "computable-systems-engineering",
-  "version": "0.2.0-alpha.9",
+  "version": "0.2.0-alpha.10",
   "description": "Develop a system concept, operations or architecture from one model. Check supported claims and deliver editable, source-linked views.",
   "author": {
     "name": "ajhcs",
@@ -22,15 +22,15 @@
   ],
   "interface": {
     "displayName": "Computable Systems Engineering",
-    "shortDescription": "Develop systems and inspect the evidence.",
-    "longDescription": "Use eleven skills to explore concepts, connect operations and architecture, define measures and plan evidence from the same project model. Local deterministic tools check supported flows, calculations, queues, failure models and observations against supplied inputs and scope. Deliver editable diagrams and choose reusable SVG components with explicit SysML and SysE contexts, Draw.io libraries and a Kernspan adapter. You decide consequential changes to the model and accepted obligations.",
+    "shortDescription": "Model systems. Check evidence.",
+    "longDescription": "Use eleven skills to explore concepts, connect operations and architecture, define measures and plan evidence from the same project model. Local deterministic tools check supported flows, calculations, queues, failure models and observations against supplied inputs and scope. Deliver editable diagrams and choose reusable SVG components with explicit SysML and SysE contexts, Draw.io libraries and a Kernspan adapter. Native SysML checks use a Linux local executor with Python 3.10+ and Java 21+. You decide consequential changes to the model and accepted obligations.",
     "developerName": "ajhcs and contributors",
     "category": "Productivity",
     "capabilities": [],
     "defaultPrompt": [
       "Compare these system approaches against my accepted outcomes and constraints. Show which evidence could change the decision.",
       "Walk through the normal handoff and this recovery case. Show who acts, what moves, and how we would recognize completion.",
-      "Create an editable view of these model elements. Use the supplied visual reference, check labels at the delivered size, and report which model checks ran."
+      "Create an editable view from my model and visual reference. Check labels at delivery size and report which checks ran."
     ],
     "composerIcon": "./assets/icon.svg",
     "logo": "./assets/icon.svg"
@@ -38,5 +38,12 @@
   "license": "MIT",
   "repository": "https://github.com/ajhcs/computable-systems-engineering",
   "homepage": "https://github.com/ajhcs/computable-systems-engineering",
-  "requires_local_executor": true
+  "requires_local_executor": true,
+  "extensions": {
+    "com.openai": {
+      "publication": {
+        "release_notes": "This desktop update includes eleven refreshed engineering skills, source-linked context and editable views, deterministic checks, and a searchable engineering component library. It also includes the physical composition editor development checkpoint for local evaluation."
+      }
+    }
+  }
 }
