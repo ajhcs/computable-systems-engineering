@@ -3,6 +3,8 @@ name: analyze-system-failures
 description: Analyze an explicit Boolean fault tree, shared failure events or linked failure modes and effects analysis (FMEA). Use for bounded cut sets, conditional probabilities or record consistency.
 ---
 
+For a hosted ChatGPT session, use the [hosted MCP route](../../docs/hosted-runtime.md) for supported checks and preserve the same model, retained scope and engineering authority. Use the local commands in a local-executor session.
+
 Start with the failure question, boundary and source revision. Preserve event IDs and treat each repeated ID as the same event. Model shared causes explicitly. Leave unknown causes, effects, detection methods and probabilities open. Independence and mission assumptions need an authored basis.
 
 Use the [record contract](references/record-contract.md) for bounded AND/OR logic and FMEA consistency. Standalone FMEA drafting can leave the event mapping unresolved. Run the checker when an authored event and top anchor exist.

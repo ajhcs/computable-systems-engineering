@@ -3,6 +3,8 @@ name: analyze-queues
 description: Compute waiting, queue occupancy and resource utilization for a supplied finite workload or conditional M/M/c model. Use when arrival, service and capacity assumptions can be made explicit.
 ---
 
+For a hosted ChatGPT session, use the [hosted MCP route](../../docs/hosted-runtime.md) for supported checks and preserve the same model, retained scope and engineering authority. Use the local commands in a local-executor session.
+
 Answer the waiting or utilization question for a stated queue and resource pool. Reuse the supplied arrivals, service data and accepted [measure definitions](../define-engineering-measures/SKILL.md). Identify the unit of work, capacity actually available, collection window and model revision. Leave missing rates or distribution evidence open.
 
 Read the selected mode in the [queue contract](../../docs/queue-analysis.md). Use finite FCFS replay for supplied arrival and service times in one fixed pool. Use M/M/c for a conditional result under its stationary assumptions. General routing, priorities and shared multi-resource work need a supported model of their own.

@@ -3,6 +3,8 @@ name: develop-conops
 description: Develop or revise a concept of operations that connects stakeholder outcomes, system boundaries, operating modes, responsibilities, scenarios and evaluation. Use the scenario skill for an individual sequence.
 ---
 
+For a hosted ChatGPT session, use the [hosted MCP route](../../docs/hosted-runtime.md) for supported checks and preserve the same model, retained scope and engineering authority. Use the local commands in a local-executor session.
+
 Answer the requested operating question at the current design stage. Use existing decisions and scenarios. A clarification, proposal or edited slice can be the complete result.
 
 - Connect intended outcomes and stakeholders to the system boundary, external roles, operating modes and relevant lifecycle conditions. Use source-linked notes. If framing is unsettled, distinguish the situation, desired change, possible explanation and proposed solution.

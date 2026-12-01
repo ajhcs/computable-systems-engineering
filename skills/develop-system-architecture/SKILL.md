@@ -3,6 +3,8 @@ name: develop-system-architecture
 description: Develop or review functions, physical parts, allocations or interfaces in a connected system model. Use for architecture decisions and correspondence between views.
 ---
 
+For a hosted ChatGPT session, use the [hosted MCP route](../../docs/hosted-runtime.md) for supported checks and preserve the same model, retained scope and engineering authority. Use the local commands in a local-executor session.
+
 Resolve the architecture question at the scale of the decision. A single interface, missing function or allocation can be the entire task. Reuse the existing boundary, outcomes, scenarios and accepted decisions. Use [concept development](../develop-system-concept/SKILL.md) when the underlying need or scope is unsettled.
 
 | If the question concerns | Use |

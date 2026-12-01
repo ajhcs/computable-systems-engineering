@@ -3,6 +3,8 @@ name: coordinate-engineering-work
 description: Coordinate a systems engineering question that crosses activities or has an unclear entry point. Connect model edits, checks and deliverables across the relevant CSE skills.
 ---
 
+For a hosted ChatGPT session, use the [hosted MCP route](../../docs/hosted-runtime.md) for supported checks and preserve the same model, retained scope and engineering authority. Use the local commands in a local-executor session.
+
 Identify the current engineering question, requested result, source revision and how the engineer will review it. Use the existing model and begin with the activity that can answer the question. A single activity may be enough.
 
 | When the question concerns | Read |

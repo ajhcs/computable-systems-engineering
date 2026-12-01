@@ -6,9 +6,10 @@ import json
 from pathlib import Path, PurePosixPath
 import subprocess
 import tarfile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-DIRECTORIES = frozenset({'.codex-plugin', 'assets', 'docs', 'examples', 'prototypes', 'scripts',
+DIRECTORIES = frozenset({'.codex-plugin', 'assets', 'docs', 'examples', 'hosted', 'prototypes', 'scripts',
                          'skills', 'tests', 'tools', 'verifier', 'web'})
 FILES = frozenset({'AGENTS.md', 'CONTRIBUTING.md', 'LICENSE', 'README.md',
                    'plugin.json', 'requirements-analysis.txt'})
@@ -100,6 +101,23 @@ def build(repo, revision, destination, marketplace_name='cse-local'):
                'scope': 'Committed source export and byte inventory; no installation or acceptance claim.'}
     (destination / 'source-receipt.json').write_text(json.dumps(receipt, indent=2, sort_keys=True) + '\n')
     return receipt
+
+
+def write_plugin_zip(package, files, archive):
+    """Write the plugin payload at the ZIP root with reproducible file metadata."""
+    if any('symlink' in record for record in files.values()):
+        raise ValueError('Store ZIP entries must be regular files')
+
+    with ZipFile(archive, 'x') as stream:
+        for name, record in sorted(files.items()):
+            data = (package / name).read_bytes()
+            if sha256(data).hexdigest() != record['sha256']:
+                raise ValueError('Packaged file changed after export: ' + name)
+            member = ZipInfo(name)
+            member.create_system = 3  # Unix mode bits are retained even on other hosts.
+            member.external_attr = (0o100000 | int(record['mode'], 8)) << 16
+            stream.writestr(member, data, compress_type=ZIP_DEFLATED, compresslevel=9)
+    return archive
 
 
 def main():

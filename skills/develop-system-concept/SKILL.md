@@ -3,6 +3,8 @@ name: develop-system-concept
 description: Explore or revise a system concept by connecting a problem, desired outcomes, functions, alternatives and feasibility evidence. Use for decisions about what a system should accomplish and which approaches merit investigation.
 ---
 
+For a hosted ChatGPT session, use the [hosted MCP route](../../docs/hosted-runtime.md) for supported checks and preserve the same model, retained scope and engineering authority. Use the local commands in a local-executor session.
+
 Help the engineer decide the current concept question. A diagnosis, boundary clarification or comparison of alternatives can be the whole result.
 
 - Start with supplied observations and accepted decisions. Where framing is unsettled, distinguish the reported situation, desired change, possible causes and proposed solutions. Investigate competing explanations when the difference would change the design. Link needs to functions and conditions before committing to components.

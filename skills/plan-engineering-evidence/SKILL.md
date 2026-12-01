@@ -3,6 +3,8 @@ name: plan-engineering-evidence
 description: Plan verification of specified requirements or validation of intended use. Use to select evidence methods, define collection conditions or review testability of an intermediate product.
 ---
 
+For a hosted ChatGPT session, use the [hosted MCP route](../../docs/hosted-runtime.md) for supported checks and preserve the same model, retained scope and engineering authority. Use the local commands in a local-executor session.
+
 Identify the claim, governing source and model revision, applicable conditions and decision the evidence should inform. A plan for one claim or intermediate product can be the complete result. Preserve accepted obligations and thresholds. Keep missing intent, data and authority explicit.
 
 Choose inspection, test, analysis/simulation or demonstration using [method selection](references/methods.md). Match the method to the intended claim. Verification compares a specified requirement with evidence. Validation addresses stakeholder needs in the intended use. Use [testability and feedback](references/testability.md) when observation points, fixtures, equipment or manual effort affect the design. Use [measure definitions](../define-engineering-measures/SKILL.md) for quantities and collection conditions.
