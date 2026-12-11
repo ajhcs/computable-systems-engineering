@@ -1,18 +1,13 @@
 ---
 name: analyze-system-failures
-description: Analyze an explicit Boolean fault tree, shared failure events or linked failure modes and effects analysis (FMEA). Use for bounded cut sets, conditional probabilities or record consistency.
+description: Find minimal cut sets and conditional probabilities for AND/OR fault trees, or check linked failure modes and effects analysis (FMEA) records.
 ---
 
-For a hosted ChatGPT session, use the [hosted MCP route](../../docs/hosted-runtime.md) for supported checks and preserve the same model, retained scope and engineering authority. Use the local commands in a local-executor session.
+Trace the system boundary and any top event to the [source revision](../../docs/meaning-context.md). In the private [analysis record](references/record-contract.md), model shared causes explicitly and reuse each event ID across branches. Adding overlapping cut probabilities can double-count failures.
 
-Start with the failure question, boundary and source revision. Preserve event IDs and treat each repeated ID as the same event. Model shared causes explicitly. Leave unknown causes, effects, detection methods and probabilities open. Independence and mission assumptions need an authored basis.
+- Report conditional probability only with a stated mission, event probabilities and a basis for mutual independence of distinct basic events. Preserve supported qualitative cuts when quantitative evidence is missing.
+- Leave unknown effects and detection methods open. A standalone FMEA draft can also omit event mappings. Row consistency alone cannot establish actual effects, detection effectiveness, severity or reliability in service.
 
-Use the [record contract](references/record-contract.md) for bounded AND/OR logic and FMEA consistency. Standalone FMEA drafting can leave the event mapping unresolved. Run the checker when an authored event and top anchor exist.
+With declared events and a top event, run `python3 <skill-dir>/scripts/failure_analysis.py RECORD.json` locally. For hosted checks, follow the [hosted MCP rules](../../docs/hosted-runtime.md) before submitting records to `analyze_system_failures`.
 
-```sh
-python3 <skill-dir>/scripts/failure_analysis.py RECORD.json
-```
-
-Retain the independently selected checks using repeatable `--required` values from `fault_tree`, `probability` and `fmea`. Repair draft structure within accepted meaning and rerun. Unsupported gates, incomplete bases and exceeded bounds remain unresolved.
-
-Review the findings against the actual fault or failure claims using [meaning and context](../../docs/meaning-context.md). Return supported minimal cuts, conditional probabilities or FMEA findings with their assumptions, limits and checked scope. Effects, detection effectiveness, severity and reliability in service require their own evidence. Keep records private and use [implementation evidence](../../docs/failure-analysis.md) when explaining qualification or comparing methods.
+Pass each independently retained check (`fault_tree`, `probability`, `fmea`) via repeated `--required` or hosted `required`. Rerun checks after structural repairs without changing accepted logic. Identify unmet checks and [analysis limits](../../docs/failure-analysis.md) even when other findings stand.

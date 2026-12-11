@@ -1,4 +1,4 @@
 interface:
   display_name: "Define Engineering Measures"
-  short_description: "Define measures and preserve baseline meaning"
-  default_prompt: "Use $define-engineering-measures to revise this measure. Show how the formula, population and collection conditions affect comparison with the baseline."
+  short_description: "Define measures and assess baseline comparability"
+  default_prompt: "Use $define-engineering-measures to assess whether changing from mean to median wait time affects our baseline comparison."

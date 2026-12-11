@@ -1,4 +1,4 @@
 interface:
   display_name: "Develop a CONOPS"
   short_description: "Connect operating modes, roles and scenarios"
-  default_prompt: "Use $develop-conops to explain how this service operates during the selected modes. Make each external responsibility, handoff and unresolved evaluation question easy to review."
+  default_prompt: "Use $develop-conops to show shift leads who takes over each handoff when this service switches to manual operation."

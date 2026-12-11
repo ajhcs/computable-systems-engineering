@@ -1,34 +1,27 @@
 ---
 name: coordinate-engineering-work
-description: Coordinate a systems engineering question that crosses activities or has an unclear entry point. Connect model edits, checks and deliverables across the relevant CSE skills.
+description: Route an unclear systems engineering question or reconcile changes across a model, its checks and dependent deliverables.
 ---
 
-For a hosted ChatGPT session, use the [hosted MCP route](../../docs/hosted-runtime.md) for supported checks and preserve the same model, retained scope and engineering authority. Use the local commands in a local-executor session.
+Choose the activity that answers the engineer's question. Follow additional links only where the requested result depends on them.
 
-Identify the current engineering question, requested result, source revision and how the engineer will review it. Use the existing model and begin with the activity that can answer the question. A single activity may be enough.
-
-| When the question concerns | Read |
+| Question | Skill |
 |---|---|
-| Problem framing, desired outcomes or alternatives | [System concept](../develop-system-concept/SKILL.md) |
-| Operating concept, lifecycle or responsibilities across scenarios | [CONOPS](../develop-conops/SKILL.md) |
-| One operational sequence, exception or recovery | [Operational scenarios](../develop-operational-scenarios/SKILL.md) |
-| Functions, parts, allocations or interfaces | [System architecture](../develop-system-architecture/SKILL.md) |
-| Quantity, collection conditions or baseline meaning | [Engineering measures](../define-engineering-measures/SKILL.md) |
-| Verification, intended use or testability | [Evidence planning](../plan-engineering-evidence/SKILL.md) |
-| Waiting and utilization | [Queue analysis](../analyze-queues/SKILL.md) |
-| Fault tree or FMEA record | [Failure analysis](../analyze-system-failures/SKILL.md) |
-| Project terminology and controlled English | [Engineering language](../check-engineering-language/SKILL.md) |
-| A source-linked view or reusable graphic | [Diagrams and components](../generate-engineering-diagrams/SKILL.md) |
+| Which need or alternative matters? | [System concept](../develop-system-concept/SKILL.md) |
+| Who is responsible across modes or lifecycle stages? | [CONOPS](../develop-conops/SKILL.md) |
+| What happens along one path or recovery? | [Operational scenarios](../develop-operational-scenarios/SKILL.md) |
+| How do functions, parts and interfaces fit together? | [System architecture](../develop-system-architecture/SKILL.md) |
+| What is measured and on what basis? | [Engineering measures](../define-engineering-measures/SKILL.md) |
+| How can we verify a requirement or validate use? | [Evidence planning](../plan-engineering-evidence/SKILL.md) |
+| How long do jobs wait and how busy is the pool? | [Queue analysis](../analyze-queues/SKILL.md) |
+| Which failures combine or share causes? | [Fault trees and FMEA](../analyze-system-failures/SKILL.md) |
+| Does wording preserve project terms and obligations? | [Engineering language](../check-engineering-language/SKILL.md) |
+| How should the reader see the model? | [Diagrams and components](../generate-engineering-diagrams/SKILL.md) |
 
-Carry the same model revisions, stable IDs, governing conditions, unknowns and engineer decisions through each activity. Apply [meaning and context](../../docs/meaning-context.md) to the actual outputs. Keep project inputs and reports in the project's private workspace.
+Carry stable IDs, [governing conditions](../../docs/meaning-context.md), unknowns and engineer decisions from one authoritative model revision into each view. Keep project files private. For hosted checks, follow the [hosted MCP rules](../../docs/hosted-runtime.md) before sharing project text.
 
-For connected changes, use the relevant part of [work review](../develop-system-concept/references/work-review.md). Use subagents as needed, where authorized, for independent investigations or artifact reviews with distinct inputs and outputs. Keep one owner for changes to shared definitions and reconcile findings against the same source revision.
+For [connected work](../develop-system-concept/references/work-review.md), resolve conflicting claims against the sources. Propose changes to accepted meaning for the engineer to decide. Use the relevant method for [calculations and flows](../../docs/engineering-analysis.md), [decisions and increments](../develop-conops/references/iteration-and-rationale.md) or [technical documents](../../docs/technical-documents.md).
 
-Load additional methods when needed:
+Retain the baseline and independent scope before a [change](../../docs/engineering-change-review.md). Trace [affected dependencies](references/impact-analysis.md), rerun affected checks and reconcile each requested view. If coverage is incomplete, recheck the full retained scope. A compact view never narrows it.
 
-- For exact calculations or function/flow correspondence, select a mode in [engineering analysis](../../docs/engineering-analysis.md).
-- After a model or evidence change, identify affected outputs through [change review](../../docs/engineering-change-review.md). Use [impact analysis](references/impact-analysis.md) for declared propagation and widen rechecks when native dependency coverage is incomplete.
-- For implementation increments, goal-seeking or decision rationale, use the [CONOPS method](../develop-conops/references/iteration-and-rationale.md).
-- For a proposal, report, manual or drawing set, use [technical document guidance](../../docs/technical-documents.md) and resolve any requested visual reference before layout.
-
-Finish when the requested artifacts agree with the authoritative model and the applicable checks have been examined against independently retained scope. A compact drafting view leaves check scope intact. Deliver the primary artifact first, with material findings, unresolved evidence and decisions that remain with the engineer. Carry new evidence back to each affected view or proposal.
+If a check is blocked, finish independent work and identify unresolved obligations. Ask before substituting another deliverable.

@@ -60,9 +60,9 @@ reference for line and label treatment. Check the labels and endpoints at print
 size and link each displayed part to its model ID.
 ```
 
-Give Codex the question, governing model or sources, accepted decisions and what you will inspect in the result. For a visual, supply a reference and intended reading size. For an interactive artifact, name the actions and outcomes to exercise. Keep project-specific inputs and reports in private project storage and out of Git.
+Tell Codex who will use the result, which sources and decisions govern it, and what evidence would change your decision. For visuals, supply a reference and the intended reading size. For interactive work, name the actions and outcomes to check. Keep private inputs and reports out of Git.
 
-Match reasoning effort to the investigation. Medium can suit a quick survey. High can suit tracing one suspected cause across systems, and Extra High can suit several interacting causes. Define the point at which the evidence is sufficient for the requested decision. Where independent parts can proceed in parallel, you can ask Codex to use subagents as needed and review the integrated result against the same model and scope. [GPT-6.2 Codex prompting guide](https://learn.chatgpt.com/guides/prompting-gpt-6-2-astra)
+For independent reviews, you can ask subagents to check different claims against the same model revision and scope. See OpenAI’s [prompting guidance](https://developers.openai.com/api/docs/guides/latest-model#prompting-best-practices).
 
 ## Get started
 

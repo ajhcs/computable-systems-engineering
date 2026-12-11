@@ -1,16 +1,15 @@
 ---
 name: check-engineering-language
-description: Draft or review engineering English using project terminology and selected controlled-English rules. Use for scoped term bindings, native language checks and meaning-preserving prose repairs.
+description: Draft or review engineering English against project terminology, SysML term bindings or selected controlled-English rules.
 ---
 
-For a hosted ChatGPT session, use the [hosted MCP route](../../docs/hosted-runtime.md) for supported checks and preserve the same model, retained scope and engineering authority. Use the local commands in a local-executor session.
+Use [approved terms](../../docs/meaning-context.md) and name the responsible actor in language the reader understands. Keep English authoritative. Preserve quotations, notes, identifiers and interface labels verbatim.
 
-Use the project's approved terms and meanings in complete sentences with direct actors. Keep English authoritative. For ambiguous roles, goals, conditions or obligations, use [concept roles and intent](references/concept-roles-and-intent.md) and the existing scoped vocabulary and native bindings. Ask the engineer about consequential ambiguity and preserve unresolved intent.
+Compare each edit with the original [actor and intent](references/concept-roles-and-intent.md), including modality, negation, conditions, values and units. Leave consequential ambiguities open. Refer changes in meaning to the engineer.
 
-- For SysML, run `python3 <skill-dir>/scripts/cse.py check MODEL.sysml --profile MODEL.english.json` after edits. Drafting checks also apply a sibling `.english.json` profile when supplied.
-- For delivered documents, check the actual extracted text after the final edit, including tables, captions and labels when present. Use `python3 <skill-dir>/../../scripts/prose.py REPORT.txt --kind description --sentence-words 25 --paragraph-words 100 --document-words LIMIT` with the requested document limit. Use `--kind procedure --sentence-words 20` for instructions. See [counting rules](references/controlled-english.md#delivered-document-prose) and report extraction gaps.
-- For profile changes and repair evidence, use the [controlled-English contract](references/controlled-english.md). Keep scoped concept IDs and native bindings.
+- **SysML.** Keep scoped concept IDs and native bindings. Follow the [profile and repair contract](references/controlled-english.md#run-and-repair) when source text changes. Locally run `python3 <skill-dir>/scripts/cse.py check MODEL.sysml --profile MODEL.english.json`. Draft checks discover sibling profiles. An absent profile leaves language unchecked.
+- **Documents.** Check the final extracted text, including tables, captions and labels. For [selected word limits](../../docs/prose-checks.md), run `python3 <skill-dir>/../../scripts/prose.py REPORT.txt --kind description --sentence-words LIMIT` locally. Use `--kind procedure` for instructions. Select only the agreed budgets from `--sentence-words`, `--paragraph-words` and `--document-words`.
 
-Review actual wording against [defined meaning](../../docs/meaning-context.md). Preserve quotations, notes, identifiers, literal labels, modality, negation, conditions, quantities and units. Repair supported findings and rerun. Offer a proposal if a change would revise an obligation or threshold.
+For hosted checks, follow the [hosted MCP rules](../../docs/hosted-runtime.md) before sharing project text. Hosted `check_engineering_prose` needs all three limits.
 
-Return revised text or findings with affected IDs, phrases, rules and unresolved decisions. Report checked coverage. Lexical budgets and supported language rules provide bounded findings. Full STE conformity and meaning require separate review.
+Rerun affected checks after repairs. Tie remaining findings to phrases, IDs and rules. Identify extraction gaps and unchecked meaning. Selected checks cannot establish full STE conformity.

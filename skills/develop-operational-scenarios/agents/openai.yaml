@@ -1,4 +1,4 @@
 interface:
   display_name: "Develop Operational Scenarios"
   short_description: "Model normal, exception and recovery flows"
-  default_prompt: "Use $develop-operational-scenarios to walk through this recovery. Show each actor, exchange, condition and observable outcome, with unknowns visible."
+  default_prompt: "Use $develop-operational-scenarios to walk the operator through a failed handoff and show how they can tell recovery is complete."

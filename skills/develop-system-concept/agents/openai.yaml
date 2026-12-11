@@ -1,4 +1,4 @@
 interface:
   display_name: "Develop System Concept"
-  short_description: "Compare engineering concepts and evidence"
-  default_prompt: "Use $develop-system-concept to compare these approaches against the accepted outcomes and constraints. Show which evidence could change the decision."
+  short_description: "Frame system needs and compare alternatives"
+  default_prompt: "Use $develop-system-concept to compare these options for reducing delays and explain what evidence would change your recommendation."

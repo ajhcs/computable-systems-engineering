@@ -1,24 +1,18 @@
 ---
 name: develop-conops
-description: Develop or revise a concept of operations that connects stakeholder outcomes, system boundaries, operating modes, responsibilities, scenarios and evaluation. Use the scenario skill for an individual sequence.
+description: Draft or review a concept of operations (CONOPS) across operating modes, responsibilities and lifecycle conditions. Use develop-operational-scenarios for a single path.
 ---
 
-For a hosted ChatGPT session, use the [hosted MCP route](../../docs/hosted-runtime.md) for supported checks and preserve the same model, retained scope and engineering authority. Use the local commands in a local-executor session.
+Show operators and stakeholders how the system and external actors meet their needs in the requested modes. Trace each operation from its trigger through handoffs to the intended outcome. Reuse the accepted boundary, [scenarios](../develop-operational-scenarios/SKILL.md) and IDs. Highlight where responsibilities change between modes or remain unassigned.
 
-Answer the requested operating question at the current design stage. Use existing decisions and scenarios. A clarification, proposal or edited slice can be the complete result.
+Check the account against its [sources and conditions](../../docs/meaning-context.md). Distinguish observed work, intended changes and suspected causes. Explain the consequences of conflicting accounts or deferred cases. Preserve accepted obligations, conditions and thresholds. Propose responsibility changes for the engineer to decide.
 
-- Connect intended outcomes and stakeholders to the system boundary, external roles, operating modes and relevant lifecycle conditions. Use source-linked notes. If framing is unsettled, distinguish the situation, desired change, possible explanation and proposed solution.
-- Walk the relevant operations end to end. Carry existing actors, triggers, intended outcomes and IDs into any [scenario development](../develop-operational-scenarios/SKILL.md). Expose disagreements, unassigned responsibilities and deferred cases with their consequences.
-- Identify uncertainties that would change the operating concept. Use a source, observation or prototype when it can inform that choice. Link evaluation to the affected decisions through [evidence planning](../plan-engineering-evidence/SKILL.md). Use [goals, obligations and increments](references/iteration-and-rationale.md) for staged delivery or to record a rationale and reconsideration trigger.
-
-Preserve accepted intent, conditions and thresholds. Keep inferred obligations and changes to responsibility proposed. Continue with explicit unknowns where possible. Use [meaning and context](../../docs/meaning-context.md) to review what the delivered work carries from the sources.
+Link consequential uncertainties to [evidence](../plan-engineering-evidence/SKILL.md) that could change the decision. Use [interaction walkthroughs](../../docs/interaction-walkthroughs.md) for proposed handoffs and [decision rationale](references/iteration-and-rationale.md) for staged delivery. For a formal CONOPS, see [document guidance](../../docs/technical-documents.md). Cite [method sources](references/notes.md) when explaining the method.
 
 ### Recorded CONOPS
 
-Use the [SysML record guide](references/sysml.md) and [synthetic template](templates/default.sysml). Keep one authoritative model and stable IDs across views. Run `python3 <skill-dir>/scripts/cse.py check MODEL.sysml --syntax-only --kind conops` after edits. The record guide covers supported sampled clauses, required review, tool setup and [legacy version-1 records](references/record.md). Apply the selected [English profile](../check-engineering-language/SKILL.md) and keep project materials private.
+Keep one authoritative [SysML v2 model](references/sysml.md) and apply the selected [English profile](../check-engineering-language/SKILL.md). A [synthetic template](templates/default.sysml) is available for new drafts. Keep project files private. For hosted checks, follow the [hosted MCP rules](../../docs/hosted-runtime.md) before sharing project text.
 
-Use [bounded engineering analysis](../../docs/engineering-analysis.md) or [behavior review](../../docs/behavior-review.md) for the selected claim. For relevant user interactions or handoffs, use [connected walkthroughs](../../docs/interaction-walkthroughs.md). Read [method provenance](references/notes.md) when explaining the method.
+After SysML edits, check draft structure locally with `python3 <skill-dir>/scripts/cse.py check MODEL.sysml --syntax-only --kind conops`. For [version-1 records](references/record.md), run `python3 <skill-dir>/scripts/conops.py check RECORD.json`.
 
-### Review the result
-
-Check that the selected operations have clear initiating conditions, roles, exchanges and outcomes where known. Trace material evidence or unresolved questions back to the affected assumptions and decisions. Deliver the requested view with actual checks and their limits. Treat documentary operating intent and observed work as different evidence. Use [work review](references/work-review.md) for coupled outputs or difficult failures and [document guidance](../../docs/technical-documents.md) for a formal CONOPS.
+Use [analysis](../../docs/engineering-analysis.md) or [behavior review](../../docs/behavior-review.md) for supported claims and [work review](references/work-review.md) for dependent outputs. Report what ran and what remains unresolved. A draft check cannot establish observed operation or engineering acceptance.

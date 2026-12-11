@@ -1,4 +1,4 @@
 interface:
   display_name: "Analyze System Failures"
   short_description: "Check fault trees and linked FMEA records"
-  default_prompt: "Use $analyze-system-failures on this fault tree. Show the supported minimal cuts and any shared events or missing assumptions that affect probability."
+  default_prompt: "Use $analyze-system-failures to find the minimal cut sets in this tree and explain how shared events affect the probability of failure."
