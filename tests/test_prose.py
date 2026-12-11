@@ -1,4 +1,5 @@
 """Bounded counts on delivered text, with explicit budgets and no rewriting."""
+from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
@@ -54,6 +55,27 @@ class ProseTests(unittest.TestCase):
         self.assertEqual(report['status'], 'fail')
         self.assertEqual(report['counts']['words'], 6)
         self.assertEqual(len(report['findings']), 3)
+
+    def test_final_whitespace_cannot_hide_an_over_budget_sentence(self):
+        sentence = 'Keep the original label.'
+        for suffix in ('', ' ', '\n', '\r\n', '\t \n', '\n\n'):
+            with self.subTest(suffix=suffix):
+                text = sentence + suffix
+                report = check_text(text, kind='procedure', sentence_words=3)
+                self.assertEqual(report['status'], 'fail')
+                self.assertEqual(report['counts'], {'words': 4, 'sentences': 1, 'paragraphs': 1})
+                self.assertEqual(report['findings'][0]['text'], sentence)
+                self.assertEqual(report['text_sha256'], sha256(text.encode()).hexdigest())
+                self.assertEqual(check_text(text, kind='procedure', sentence_words=4)['status'], 'pass')
+
+    def test_padded_paragraphs_keep_their_original_spans(self):
+        text = '  Ready. \r\n \t\r\n  Keep the original label \t\r\n'
+        report = check_text(text, kind='procedure', sentence_words=3, paragraph_words=3)
+        self.assertEqual(report['counts'], {'words': 5, 'sentences': 2, 'paragraphs': 2})
+        self.assertEqual(report['total_findings'], 2)
+        for finding in report['findings']:
+            self.assertEqual((finding['line'], finding['column']), (3, 3))
+            self.assertEqual(text[finding['start']:finding['end']], 'Keep the original label')
 
     def test_dense_violations_keep_total_failure_and_bound_diagnostics(self):
         text = ('The valve shall remain closed.\n\n' * (MAX_FINDINGS + 10)).rstrip()
