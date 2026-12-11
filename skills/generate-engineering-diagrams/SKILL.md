@@ -7,7 +7,7 @@ Design for the reader’s task and final screen or print size. For hosted tools,
 
 - **Component lookup or export.** Limit [catalog results](../../docs/component-library.md) and inspect exact IDs and source contexts. [Export selected components](references/component-agents.md) as SVG or a Draw.io library when requested. Kernspan requires the full catalog. Keep artwork, placement and model IDs distinct.
 - **Presentation.** Start new views from the [design kit](references/design-kit.md) masters, fonts and swatches. The [project reference](../../docs/technical-documents.md#select-the-visual-reference) and required notation take precedence. Record sources and adaptations. Use [visual profiles](../../docs/visual-profiles.md) for recurring styles. See the [reference library](../../docs/reference-library.md) and [station example](../../examples/engineering-gallery/water-sampling/README.md) for precedents.
-- **Native physical composition.** In the [workbench](../../docs/workbench/README.md#choose-a-physical-composition-operation), inspect the exact candidate against the saved revision and retained scope before an authorized save.
+- **Native physical composition.** For `CSE-VIEWS/1.1`, use the [workbench](../../docs/workbench/README.md#choose-a-physical-composition-operation). Inspect the exact candidate against the saved revision and retained scope before an authorized save.
 
 ### Model views
 

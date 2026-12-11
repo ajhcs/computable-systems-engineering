@@ -14,6 +14,8 @@ Bind each view and analysis to [the authoritative model](../develop-system-conce
 
 Keep project files private. For hosted checks, follow the [hosted MCP rules](../../docs/hosted-runtime.md) before sharing project text.
 
-After SysML edits, run `python3 <skills-dir>/develop-system-concept/scripts/cse.py check MODEL.sysml --syntax-only` locally with the absolute launcher path and all model files. Apply the selected [English profile](../check-engineering-language/SKILL.md). Check each requested concept, CONOPS or scenario with its own `--kind`. Report results against independently retained scope. If execution is unavailable, finish the supported review and identify unrun checks.
+For [physical composition views](../../docs/workbench/composition-diagrams.md), use the workbench to check `CSE-VIEWS/1.1`. The general draft checker only supports `CSE-VIEWS/1.0` view records.
+
+For ordinary SysML edits, run `python3 <skills-dir>/develop-system-concept/scripts/cse.py check MODEL.sysml --syntax-only` locally with the absolute launcher path and all model files. Apply the selected [English profile](../check-engineering-language/SKILL.md). Check each requested concept, CONOPS or scenario with its own `--kind`. Report results against independently retained scope. If execution is unavailable, finish the supported review and identify unrun checks.
 
 For dependent outputs use [work review](../develop-system-concept/references/work-review.md). Follow the applicable guidance for requested [diagrams](../generate-engineering-diagrams/SKILL.md), [documents](../../docs/technical-documents.md) or [evidence plans](../plan-engineering-evidence/SKILL.md).
