@@ -7,12 +7,26 @@ edit. A native terminology check does not cover a separate report.
 python3 scripts/prose.py report.txt --kind description --sentence-words 25 --paragraph-words 100 --document-words 1500
 ```
 
-All budgets are explicit project choices, not engineering acceptance criteria.
-For procedural passages, a 20-word sentence budget is a useful starting point;
-for descriptions, 25 words is a useful starting point. The `kind` records the
-author's classification; it never guesses grammatical roles or changes limits.
-Use `--json` for complete findings. Exit codes: 0 pass, 1 selected budget failed,
-2 invalid, unreadable or unsupported input. No selected budget means error.
+Select only the limits the project uses. This hosted `check_engineering_prose`
+request checks sentence length alone.
+
+```json
+{"text": "Keep the original label.\n", "kind": "procedure", "sentence_words": 3}
+```
+
+The four-word sentence exceeds the selected limit. The tool leaves paragraph
+and document length unchecked. Supply at least one of `sentence_words`,
+`paragraph_words` and `document_words`. Hosted limits must be integers from
+1 to 1,000,000.
+
+Passing these limits leaves engineering acceptance to the engineer. A useful
+starting point is 20 words per sentence for procedures and 25 for descriptions.
+The `kind` records the author's classification without inferring grammatical
+roles or setting limits.
+
+Locally, use `--json` for the full report. The command exits with 0 for a pass,
+1 for a limit violation and 2 for invalid, unreadable or unsupported input.
+Omitting every limit is an error.
 
 A word is one non-whitespace token. `250 ms` counts as two words; `2.5` and
 `SRC-01` each count as one. Sentence boundaries are `.`, `!` or `?` followed by

@@ -14,7 +14,7 @@ Compare the path with [source observations and decisions](../../docs/meaning-con
 
 ### Recorded scenario
 
-Follow the [SysML v2 guide](references/sysml.md) for scenario, sequence and function-tree records. Apply the selected [English profile](../check-engineering-language/SKILL.md). Use the [template](templates/default.sysml) as needed. Keep project files private. For hosted checks, follow the [hosted MCP rules](../../docs/hosted-runtime.md) before sharing project text.
+Follow the [SysML v2 guide](references/sysml.md) for scenario, sequence and function-tree records. Apply the selected [English profile](../check-engineering-language/SKILL.md). Local drafts can start from the synthetic `templates/default.sysml`. Keep project files private. Follow the [hosted MCP rules](../../docs/hosted-runtime.md) before sharing project text. For hosted draft checks, supply the model files to `check_sysml_model` with `syntax_only=true` and `kind="scenario"`.
 
 After SysML edits, check draft structure locally with `python3 <skill-dir>/scripts/cse.py check MODEL.sysml --syntax-only --kind scenario`. For [version-1 records](references/record.md), run `python3 <skill-dir>/scripts/conops.py check RECORD.json --scenario ID`.
 

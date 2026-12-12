@@ -105,7 +105,7 @@ class ProseTests(unittest.TestCase):
         self.assertTrue(report['findings'][0]['text_truncated'])
 
     def test_cli_is_readonly_and_retains_budget(self):
-        with tempfile.TemporaryDirectory(dir=ROOT/'work') as directory:
+        with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)/'report.txt'
             original = b'The pump shall stop. The valve should close. The operator may wait.'
             path.write_bytes(original)

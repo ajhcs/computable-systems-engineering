@@ -15,9 +15,9 @@ Trace findings to the affected [source definitions](../../docs/meaning-context.m
 
 ### Recorded concepts
 
-For discussion alone, no files are needed. For recorded work, maintain one authoritative [SysML v2 model](references/sysml.md) with stable IDs and the selected [English profile](../check-engineering-language/SKILL.md). A [synthetic template](templates/default.sysml) is available. For version-1 JSON use the [legacy contract](references/record.md) and its helper.
+For discussion alone, no files are needed. For recorded work, maintain one authoritative [SysML v2 model](references/sysml.md) with stable IDs and the selected [English profile](../check-engineering-language/SKILL.md). Local drafts can start from the synthetic `templates/default.sysml`. For version-1 JSON use the [legacy contract](references/record.md) and its helper.
 
-Keep project files private. For hosted checks, follow the [hosted MCP rules](../../docs/hosted-runtime.md) before sharing project text.
+Keep project files private. Follow the [hosted MCP rules](../../docs/hosted-runtime.md) before sharing project text. For hosted draft checks, supply the model files to `check_sysml_model` with `syntax_only=true` and `kind="concept"`.
 
 After SysML edits, run `python3 <skill-dir>/scripts/cse.py check MODEL.sysml --syntax-only --kind concept` locally with all model files to check draft structure.
 

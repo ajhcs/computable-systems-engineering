@@ -11,7 +11,7 @@ Link consequential uncertainties to [evidence](../plan-engineering-evidence/SKIL
 
 ### Recorded CONOPS
 
-Keep one authoritative [SysML v2 model](references/sysml.md) and apply the selected [English profile](../check-engineering-language/SKILL.md). A [synthetic template](templates/default.sysml) is available for new drafts. Keep project files private. For hosted checks, follow the [hosted MCP rules](../../docs/hosted-runtime.md) before sharing project text.
+Keep one authoritative [SysML v2 model](references/sysml.md) and apply the selected [English profile](../check-engineering-language/SKILL.md). Local drafts can start from the synthetic `templates/default.sysml`. Keep project files private. Follow the [hosted MCP rules](../../docs/hosted-runtime.md) before sharing project text. For hosted draft checks, supply the model files to `check_sysml_model` with `syntax_only=true` and `kind="conops"`.
 
 After SysML edits, check draft structure locally with `python3 <skill-dir>/scripts/cse.py check MODEL.sysml --syntax-only --kind conops`. For [version-1 records](references/record.md), run `python3 <skill-dir>/scripts/conops.py check RECORD.json`.
 

@@ -141,7 +141,7 @@ class ImpactTests(unittest.TestCase):
 
     def test_scope_file_pin_and_duplicate_json_are_enforced(self):
         old, new = changed()
-        with tempfile.TemporaryDirectory(dir=ROOT / 'work') as d:
+        with tempfile.TemporaryDirectory() as d:
             paths = [Path(d) / (label + '.json') for label in ('old', 'new', 'scope')]
             for path, record in zip(paths, (old, new, scope())): path.write_text(json.dumps(record))
             pin = sha256(paths[2].read_bytes()).hexdigest()
@@ -152,7 +152,7 @@ class ImpactTests(unittest.TestCase):
             self.assertEqual(inspect(*paths, pin)['status'], 'error')
 
     def test_cli_requires_independent_scope_and_exits_nonzero_on_unknown(self):
-        with tempfile.TemporaryDirectory(dir=ROOT / 'work') as d:
+        with tempfile.TemporaryDirectory() as d:
             old, new = changed(); new['complete'] = False
             paths = [Path(d) / (label + '.json') for label in ('old', 'new', 'scope')]
             for path, record in zip(paths, (old, new, scope())): path.write_text(json.dumps(record))
@@ -205,7 +205,7 @@ class AdapterTests(unittest.TestCase):
         record = self.record(); record['relations'] = {}
         record['workflows']['concept']['focus'] = ['A']
         base = 'package Demo { part def First; part def Second; part A : First; part B : Second; }'
-        with tempfile.TemporaryDirectory(dir=ROOT / 'work') as d:
+        with tempfile.TemporaryDirectory() as d:
             before = Path(d) / 'before.sysml'; after = Path(d) / 'after.sysml'
             before.write_text(draft_model(record, 'Metadata', base))
             after.write_text(draft_model(record, 'Metadata', base.replace('A : First', 'A : Second')))

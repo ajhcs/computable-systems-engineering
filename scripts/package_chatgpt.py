@@ -72,9 +72,9 @@ def package(repo, revision, output, demo_url=None):
         review['demo_recording_url'] = https_url(demo_url)
     extension = portable['extensions']['com.openai']
     extension.update(requires_local_executor=False, review=review,
-        publication={'release_notes': 'Updates all eleven engineering workflows and the hosted checker runtime. '
-                     'Read source-linked engineering context, check supplied models and evidence, and build '
-                     'editable function views with revision-bound artwork selection.'})
+        publication={'release_notes': 'All eleven skills now give shorter instructions and clearer examples. '
+                     'Choose any combination of sentence, paragraph and document word limits. The checker '
+                     'now counts the final paragraph even when the text ends in whitespace.'})
     native.update(interface=interface, requires_local_executor=False, mcpServers='./.mcp.json',
                   extensions={'com.openai': {'review': review, 'publication': extension['publication']}})
     mcp = {'$schema': 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json',
