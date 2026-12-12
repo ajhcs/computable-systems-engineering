@@ -131,6 +131,35 @@ class HostedRuntimeTests(unittest.TestCase):
                 result = rt.run('prose.py', {'report.txt': 'input'}, [])
             self.assertNotEqual(result['status'], 'pass', source[:50])
 
+    def test_prose_checks_only_selected_limits_and_keeps_the_final_line(self):
+        text = 'Keep the original label.\n'
+        limits = ('sentence_words', 'paragraph_words', 'document_words')
+        for selected, rules in [
+                ({'sentence_words': 3}, ['CSE-PROSE-SENTENCE']),
+                ({'paragraph_words': 3}, ['CSE-PROSE-PARAGRAPH']),
+                ({'document_words': 3}, ['CSE-PROSE-DOCUMENT']),
+                ({'sentence_words': 4, 'document_words': 3}, ['CSE-PROSE-DOCUMENT']),
+                ({'sentence_words': 4, 'paragraph_words': 4, 'document_words': 1_000_000}, [])]:
+            with self.subTest(selected=selected):
+                result = rt.check_prose(text, 'procedure', **selected)
+                self.assertEqual(result['status'], 'fail' if rules else 'pass', result)
+                report = result['report']
+                self.assertEqual(report['limits'], {name: selected.get(name) for name in limits})
+                self.assertEqual(report['counts'], {'words': 4, 'sentences': 1, 'paragraphs': 1})
+                self.assertEqual([f['rule'] for f in report['findings']], rules)
+                self.assertEqual(report['text_sha256'], sha256(text.encode()).hexdigest())
+
+    def test_prose_rejects_missing_or_invalid_limits_before_starting_a_job(self):
+        for selected in ({}, {'sentence_words': None}, {'document_words': 0},
+                         {'paragraph_words': -1}, {'sentence_words': 1_000_001},
+                         {'sentence_words': 1, 'paragraph_words': True},
+                         {'sentence_words': '1'}, {'document_words': 1.0}):
+            with self.subTest(selected=selected):
+                result = rt.check_prose('Ready.', 'description', **selected)
+                self.assertEqual(result['status'], 'error')
+                self.assertEqual(result['error']['code'], 'invalid_budget')
+                self.assertFalse((self.base / 'jobs').exists())
+
     def test_input_hashes_are_exact_and_stable_across_requests(self):
         files = {'report.txt': 'An exact source.\n'}
         args = ['report.txt', '--kind', 'description', '--json', '--document-words', '50']

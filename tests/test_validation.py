@@ -200,7 +200,7 @@ class ObservationValidationTests(unittest.TestCase):
         self.assertEqual(report['findings'][-1]['rule'], 'validation_diagnostic_limit')
 
     def test_loader_and_cli_refuse_bad_files(self):
-        with tempfile.TemporaryDirectory(dir=ROOT / 'work') as tmp:
+        with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'record.json'
             for text in ('{"a":1,"a":2}', '{"a":NaN}', '[]', '{'):
                 path.write_text(text)

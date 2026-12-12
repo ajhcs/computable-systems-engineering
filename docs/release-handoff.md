@@ -57,11 +57,17 @@ installed alpha.2 remains distinguishable.
 
 ## Hosted ChatGPT package
 
-Version 0.2.0-alpha.10 packages the eleven refreshed skills, context and
-evidence tools, editable function views, and engineering component library for
-the hosted edition. It connects to the existing CSE MCP service. The
-[physical composition development checkpoint](workbench/resume.md) remains
-available through the local editor.
+Version 0.2.0-alpha.11 updates all eleven skills and their example prompts.
+The hosted and local prose checkers accept any nonempty combination of
+sentence, paragraph and document limits. Trailing whitespace no longer hides
+the final paragraph. The [physical composition editor](workbench/resume.md)
+remains a local development checkpoint.
+
+Run `python3 scripts/check.py --require-sysml` with the pinned parser installed.
+Qualify the hosted image with `scripts/check_hosted.py` and the same checkout.
+The check compares the exact text and SHA-256 of each skill, exercises every
+advertised tool and verifies that a four-word sentence ending in a newline
+fails a three-word limit. Repeat it against the deployed MCP URL.
 
 From the release checkout, build from the verified merged commit into a new
 directory outside the checkout.

@@ -60,7 +60,7 @@
     "verifier/language.py": "1004fd4f605f5366fbfc77c2bc48971f9d3ffdd6ea84b51194fe1937f3f1b98a",
     "verifier/measures.py": "56ff416968a132e15cad2015514c2ea4fea14319557e7b64c47c627818ed50d3",
     "verifier/ownership.py": "f1db1aae0a88713579f51219167c764a99fcbf9a76a5bed342be8e48bb7ed2a8",
-    "verifier/prose.py": "460a3ba078797f7a4d7982e3f9f7c0651505d8f2e49c8100de914628ddd9217d",
+    "verifier/prose.py": "a2958627888f6702245d7dcb3cdc39e31c166832bdb48ec58fe4f0db82ad2bb0",
     "verifier/prototype_review.py": "7a3d725e39463c8cc2953f43247f80bfa23abddafbdf8c81dc09c380353e6dc2",
     "verifier/queueing.py": "2fd1000c089cb6a9da9fbd722db894931f64a533ee3e47105d2cd5bb5c973b15",
     "verifier/sampled_trace.py": "61d16ceec8896dfd8c73951474c5fdb9b35d9dcd14f102ff844cd7e7f3f5fba2",

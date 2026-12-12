@@ -3,7 +3,7 @@ from hashlib import sha256
 from bisect import bisect_right
 import re
 
-VERSION = 'prose-1.0'
+VERSION = 'prose-1.0.1'
 MAX_CHARACTERS = 1_000_000
 MAX_FINDINGS = 100
 SNIPPET_CHARACTERS = 240
@@ -55,14 +55,16 @@ def check_text(text, *, kind, sentence_words=None, paragraph_words=None,
         if document_words is not None and len(tokens) > document_words:
             finding('CSE-PROSE-DOCUMENT', tokens[0].start(), tokens[-1].end(),
                     len(tokens), document_words)
-        paragraphs = list(re.finditer(r'\S(?:.*?\S)?(?=\r?\n[ \t]*\r?\n|\Z)',
+        # Find boundaries before trimming padding so a final newline or
+        # spaces before a blank line cannot hide a paragraph.
+        paragraphs = list(re.finditer(r'\S.*?(?=\r?\n[ \t]*\r?\n|\Z)',
                                       text, re.S))
         sentences = 0
         for paragraph in paragraphs:
-            body = paragraph.group()
+            body = paragraph.group().rstrip()
             count = len(re.findall(r'\S+', body))
             if paragraph_words is not None and count > paragraph_words:
-                finding('CSE-PROSE-PARAGRAPH', paragraph.start(), paragraph.end(),
+                finding('CSE-PROSE-PARAGRAPH', paragraph.start(), paragraph.start() + len(body),
                         count, paragraph_words)
             # Only punctuation at a token boundary ends a sentence. Decimal
             # points and internal identifier punctuation do not split tokens.

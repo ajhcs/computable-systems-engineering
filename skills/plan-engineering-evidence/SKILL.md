@@ -1,27 +1,28 @@
 ---
 name: plan-engineering-evidence
-description: Plan verification of specified requirements or validation of intended use. Use to select evidence methods, define collection conditions or review testability of an intermediate product.
+description: Plan requirement verification or intended-use validation, review testability, or identify the next observation needed for a design decision.
 ---
 
-For a hosted ChatGPT session, use the [hosted MCP route](../../docs/hosted-runtime.md) for supported checks and preserve the same model, retained scope and engineering authority. Use the local commands in a local-executor session.
+Tie each claim to its source revision, conditions and decision. Verification compares evidence with a specified requirement. Validation asks whether the system meets stakeholder needs in the intended setting.
 
-Identify the claim, governing source and model revision, applicable conditions and decision the evidence should inform. A plan for one claim or intermediate product can be the complete result. Preserve accepted obligations and thresholds. Keep missing intent, data and authority explicit.
+Choose an [evidence method](references/methods.md) that can resolve the claim. A demonstration alone cannot establish a timing bound. Specify what to [measure](../define-engineering-measures/SKILL.md), under which conditions, and what result would change the decision. Identify [testability gaps](references/testability.md) in access, equipment or capture. Leave missing criteria for the engineer.
 
-Choose inspection, test, analysis/simulation or demonstration using [method selection](references/methods.md). Match the method to the intended claim. Verification compares a specified requirement with evidence. Validation addresses stakeholder needs in the intended use. Use [testability and feedback](references/testability.md) when observation points, fixtures, equipment or manual effort affect the design. Use [measure definitions](../define-engineering-measures/SKILL.md) for quantities and collection conditions.
+### Recorded plans
 
-For recorded plans, use the existing [`cseWorkflow` evidence and linked question/decision fields](../../docs/concept-review.md#authoritative-sysml-documentary-record). Record the target, purpose, method, environment, basis and limitations, with `mode: plan` and `result: not_run`. Link equipment, fixtures, definition revisions and evidence locations as needed. Keep project models and reports private. When retained concept scope exists, use the existing launcher to select the next investigation:
+Use the [cseWorkflow evidence fields](../../docs/concept-review.md#authoritative-sysml-documentary-record) for target, purpose, method, environment, basis and limitations. Keep `mode: plan` and `result: not_run`. Link relevant questions, decisions and measure revisions.
+
+For retained concept scope, [next-evidence](../../docs/concept-review.md#turn-missing-evidence-into-the-next-investigation) identifies gaps. It collects no observations. Run locally with all model dependencies, the independently retained digest and repeated source bindings as needed.
 
 ```sh
 python3 <skills-dir>/develop-system-concept/scripts/cse.py concept-review next-evidence MODEL.sysml --scope SCOPE.json --scope-sha256 RETAINED_DIGEST --source ID=SOURCE_PATH
 ```
 
-Use the absolute launcher path from the complete plugin or checkout. Supply explicit model dependencies and repeat `--source` as needed. Scenario-only plans can proceed without a concept scope.
+A standalone scenario needs no concept scope. Keep records private. For hosted checks, follow the [hosted MCP rules](../../docs/hosted-runtime.md) before sharing project text.
 
-For requested, authorized execution, choose the contract that can answer the claim:
+### When execution is requested and authorized
 
-- [Engineering analysis](../../docs/engineering-analysis.md), [behavior checks](../../docs/behavior-review.md) or [coupled calculations](../../docs/coupled-calculations.md) for supported model properties.
-- [Variable-influence tests](../../docs/variable-influence-tests.md) for synthetic pass/fail pairs. Record these as generated examples.
-- [Prototype observations](../../docs/prototype-evaluation.md) or [observation validation](../../docs/observation-validation.md) for evidence already collected under explicit conditions.
-- [Queue analysis](../analyze-queues/SKILL.md) or [failure analysis](../analyze-system-failures/SKILL.md) for their supported models.
+- Model properties — [analysis](../../docs/engineering-analysis.md), [behavior](../../docs/behavior-review.md), [coupled calculations](../../docs/coupled-calculations.md), [queues](../analyze-queues/SKILL.md) or [failure analysis](../analyze-system-failures/SKILL.md).
+- Synthetic examples — [variable-influence pairs](../../docs/variable-influence-tests.md).
+- Collected evidence — [prototype records](../../docs/prototype-evaluation.md) or [observations](../../docs/observation-validation.md).
 
-Use [meaning and context](../../docs/meaning-context.md) to check that evidence addresses the actual claim. A plan is reviewable when the engineer can identify the observation or calculation, its conditions and what result would inform the decision. When work was executed, report actual findings against retained scope with limitations. Use [artifact freshness](../../docs/artifact-freshness.md) for generated outputs and [change review](../../docs/engineering-change-review.md) when a finding changes dependent work. Preserve failed findings, rerun affected checks and keep engineer acceptance explicit.
+Check [what the evidence supports](../../docs/meaning-context.md) against retained scope. Preserve failures and gaps. Check [artifact freshness](../../docs/artifact-freshness.md) and [rerun affected checks](../../docs/engineering-change-review.md) after changes. Acceptance stays with the engineer.

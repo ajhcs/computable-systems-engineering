@@ -1,4 +1,4 @@
 interface:
   display_name: "Analyze Queues"
   short_description: "Compute waiting, occupancy and utilization"
-  default_prompt: "Use $analyze-queues to answer this waiting and utilization question. Show the observation window, unfinished jobs, and assumptions that could change the result."
+  default_prompt: "Use $analyze-queues to estimate wait times from this shift log and show how many requests were unfinished at closing."

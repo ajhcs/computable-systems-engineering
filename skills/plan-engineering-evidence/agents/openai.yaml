@@ -1,4 +1,4 @@
 interface:
   display_name: "Plan Engineering Evidence"
   short_description: "Plan verification, validation and testability"
-  default_prompt: "Use $plan-engineering-evidence to show what we could observe, under which conditions, and what result would inform this design decision."
+  default_prompt: "Use $plan-engineering-evidence to plan how to verify this timing requirement and validate the handoff with operators."

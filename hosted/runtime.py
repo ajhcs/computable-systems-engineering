@@ -195,6 +195,18 @@ def record_check(operation, record, required=None):
         return error('invalid_record', 'Supply a finite JSON record and valid required check IDs.')
 
 
+def check_prose(text, kind, *, sentence_words=None, paragraph_words=None, document_words=None):
+    budgets = (('--sentence-words', sentence_words), ('--paragraph-words', paragraph_words),
+               ('--document-words', document_words))
+    selected = [(flag, n) for flag, n in budgets if n is not None]
+    if not selected or any(type(n) is not int or not 1 <= n <= 1_000_000 for _, n in selected):
+        return error('invalid_budget', 'Select at least one word limit. Use integers from 1 to 1000000.')
+    args = ['report.txt', '--json', '--kind', kind]
+    for flag, n in selected:
+        args.extend([flag, str(n)])
+    return run('prose.py', {'report.txt': text}, args)
+
+
 def check_sysml(files, *, kind=None, syntax_only=False, review=False, manifest=None, evidence=None):
     try:
         validate_files(files)

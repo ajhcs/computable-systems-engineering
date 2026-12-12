@@ -1,4 +1,4 @@
 interface:
   display_name: "Engineering Diagrams and Components"
   short_description: "Render model views and reuse engineering graphics"
-  default_prompt: "Use $generate-engineering-diagrams to deliver an editable view of these model IDs. Match the supplied visual reference and check labels and routes at the final reading size."
+  default_prompt: "Use $generate-engineering-diagrams to turn this SysML hierarchy into an editable function tree for a printed handout."

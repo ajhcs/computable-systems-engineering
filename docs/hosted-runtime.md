@@ -22,7 +22,7 @@ and `read_engineering_reference` when packaged files are unavailable.
 | Fault trees and linked FMEA | `analyze_system_failures` |
 | Exact calculations or functional graphs | `check_engineering_calculations`, `check_function_flow` |
 | Existing opt-in version-2 finite records | `check_finite_model` |
-| Actual delivered prose | `check_engineering_prose`, with caller-selected budgets |
+| Actual delivered prose | `check_engineering_prose` with [one or more word limits](prose-checks.md) |
 | Synthetic variable-influence tests | `generate_property_tests` |
 | Existing native identity/context | `read_model_context` |
 | Declared function-tree presentation | `render_function_tree` |

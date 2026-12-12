@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "computable-systems-engineering",
-  "version": "0.2.0-alpha.10",
+  "version": "0.2.0-alpha.11",
   "description": "Develop a system concept, operations or architecture from one model. Check supported claims and deliver editable, source-linked views.",
   "author": {
     "name": "ajhcs",
@@ -27,7 +27,7 @@
     "com.openai": {
       "requires_local_executor": true,
       "publication": {
-        "release_notes": "This desktop update includes eleven refreshed engineering skills, source-linked context and editable views, deterministic checks, and a searchable engineering component library. It also includes the physical composition editor development checkpoint for local evaluation."
+        "release_notes": "All eleven skills now give shorter instructions and clearer examples. The prose checker counts the final paragraph even when a file ends in whitespace. Architecture and diagram guidance identifies which checker handles each physical view format."
       },
       "interface": {
         "displayName": "Computable Systems Engineering",

@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 import re
 from typing import Annotated, Literal
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, StrictInt
 
 from mcp.server import MCPServer
 from mcp import types
@@ -123,14 +123,11 @@ def check_finite_model(record: dict, review: bool = False, manifest: dict | None
 
 @server.tool(annotations=COMPUTE)
 def check_engineering_prose(text: str, kind: Literal['procedure', 'description'],
-        sentence_words: int, paragraph_words: int, document_words: int) -> Result:
-    """Check actual delivered UTF-8 prose against caller-selected word budgets. This lexical check does not establish STE conformance or preserve meaning without human review."""
-    limits = (sentence_words, paragraph_words, document_words)
-    if any(type(n) is not int or not 1 <= n <= 1_000_000 for n in limits):
-        return result(rt.error('invalid_budget', 'Provide explicit positive word budgets up to 1000000.'))
-    return result(rt.run('prose.py', {'report.txt': text}, ['report.txt', '--json', '--kind', kind,
-        '--sentence-words', str(sentence_words), '--paragraph-words', str(paragraph_words),
-        '--document-words', str(document_words)]))
+        sentence_words: StrictInt | None = None, paragraph_words: StrictInt | None = None,
+        document_words: StrictInt | None = None) -> Result:
+    """Check delivered UTF-8 prose against one or more selected word limits (integers from 1 to 1000000). Omit unselected limits. This lexical check does not establish STE conformance or preservation of meaning."""
+    return result(rt.check_prose(text, kind, sentence_words=sentence_words,
+        paragraph_words=paragraph_words, document_words=document_words))
 
 
 @server.tool(annotations=COMPUTE)
